@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doce Afeto — Bolos Artesanais</title>
+<meta name="description" content="Bolos artesanais feitos com carinho. Cardápio, história e encomendas da Doce Afeto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Homemade+Apple&family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #F3D2DA;
+    --blush-2: #EBC0CB;
+    --blush-soft: #F8E2E7;
+    --white: #FFFDFB;
+    --paper: #FBF3E8;
+    --ink: #2B2321;
+    --ink-soft: #4A3E3B;
+    --shadow: rgba(43,35,33,0.10);
+    --shadow-soft: rgba(43,35,33,0.06);
+    --rose: #C98A93;
+    --honey: #DFA24C;
+    --tape: rgba(223,162,76,0.38);
+    --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --wobble-2: 8px 24px 10px 26px / 22px 10px 26px 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- INTRO / SPLASH DA LOGO ---------- */
+  /* A logo aparece grande no centro da tela e "viaja" até a posição
+     exata da foto principal (taped-photo), como se ela se transformasse na foto. */
+  .intro-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: opacity .5s ease;
+  }
+  .intro-overlay.is-hidden{
+    opacity: 0;
+    pointer-events: none;
+  }
+  .intro-logo{
+    width: 700px;
+    height: 700px;
+    object-fit: contain;
+    will-change: transform;
+  }
+  body.intro-active{ overflow: hidden; }
+
+  /* ---------- HANDMADE PHOTO / TAPE MOTIF ---------- */
+  .taped-photo{
+    position: relative;
+    width: 84%;
+    max-width: 340px;
+    background: var(--white);
+    padding: 14px 14px 44px;
+    box-shadow: 0 18px 34px rgba(43,35,33,0.16), 0 2px 0 rgba(43,35,33,0.04);
+    border: 1px solid rgba(43,35,33,0.06);
+  }
+  .taped-photo img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 2px;
+    filter: saturate(1.03) contrast(1.02);
+    background: var(--blush-soft);
+  }
+  .taped-photo::after{
+    content: attr(data-caption);
+    position:absolute;
+    left: 16px; bottom: 10px;
+    font-family:'Homemade Apple', cursive;
+    font-size: 19px;
+    color: var(--ink-soft);
+  }
+  .tape{
+    position:absolute;
+    width: 92px; height: 30px;
+    background: linear-gradient(100deg, var(--tape), rgba(223,162,76,0.22));
+    box-shadow: 0 1px 2px rgba(43,35,33,0.12);
+    opacity: .9;
+  }
+  .tape.tape-left{ top:-14px; left:-22px; transform: rotate(-38deg); }
+  .tape.tape-right{ top:-14px; right:-22px; transform: rotate(38deg); }
+
+  /* subtle paper grain overlay for the whole page */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,h2,h3, .script { font-family: 'Caveat', cursive; font-weight: 700; }
+  .signature { font-family: 'Homemade Apple', cursive; }
+  nav, .btn, .step-num { font-family: 'Fredoka', sans-serif; }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  section { position: relative; }
+
+  .wrap{
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- EYEBROW (escrita à mão, tipo anotação de caneta) ---------- */
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family: 'Homemade Apple', cursive;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rose);
+    margin-bottom: 12px;
+    transform: rotate(-2deg);
+  }
+  .eyebrow::before{
+    content:"";
+    width: 26px; height: 2px;
+    background: var(--rose);
+    border-radius: 3px;
+    display:inline-block;
+    transform: rotate(-8deg);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248,226,231,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(43,35,33,0.06);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Caveat', cursive;
+    font-size: 30px;
+    font-weight:700;
+    color: var(--ink);
+  }
+  .nav-links{
+    display:flex;
+    gap: 30px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Fredoka', sans-serif;
+    font-size:15px;
+    font-weight:600;
+    color:var(--white);
+    background:var(--ink);
+    padding:10px 18px;
+    border:2px solid var(--ink);
+    border-radius:var(--wobble);
+    box-shadow:5px 6px 0 var(--shadow);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+
+  .nav-links a:hover{
+    color:var(--white);
+    background:#3a2f2c;
+    transform:translate(-2px,-2px);
+    box-shadow:7px 8px 0 var(--shadow);
+  }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding: 6px;
+  }
+  .nav-toggle span{
+    width: 26px; height: 3px;
+    background: var(--ink);
+    border-radius: 4px;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .nav-toggle.open span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 76px 0 90px;
+    overflow: hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items:center;
+    gap: 30px;
+  }
+  .hero-blob{
+    position:absolute;
+    top: -80px;
+    right: -140px;
+    width: 560px;
+    height: 560px;
+    z-index:0;
+    opacity: .85;
+    background: var(--blush);
+    border-radius: 42% 58% 61% 39% / 45% 41% 59% 55%;
+    filter: blur(.5px);
+  }
+  .hero-text{ position:relative; z-index:2; }
+  .hero h1{
+    font-size: clamp(44px, 6vw, 68px);
+    line-height: 1.08;
+    margin: 0 0 20px;
+    transform: rotate(-1.4deg);
+    transform-origin: left top;
+  }
+  .hero h1 span{ color: var(--rose); }
+  .hero p.lead{
+    font-family:'Fredoka', sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin: 0 0 30px;
+  }
+  .underline-squiggle{
+    width: 150px;
+    margin: -8px 0 26px -2px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 28px;
+    border: 2px solid var(--ink);
+    border-radius: var(--wobble);
+    cursor:pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow: 5px 6px 0 var(--shadow);
+  }
+  .btn-dark{
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+  .btn-dark:hover{ transform: translate(-2px,-2px); box-shadow: 7px 8px 0 var(--shadow); background:#3a2f2c; }
+  .btn-outline{
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-outline:hover{ transform: translate(-2px,-2px); box-shadow: 7px 8px 0 var(--shadow); background: rgba(255,255,255,.4); }
+  .btn-whatsapp{
+    background:#2B2321;
+    color: var(--white);
+    border-color:#2B2321;
+  }
+  .btn-whatsapp:hover{ transform: translate(-2px,-2px); box-shadow: 7px 8px 0 var(--shadow); }
+.btn-instagram{
+    background: #2B2321;
+    color: white;
+    border-color: #2B2321;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.btn-instagram:hover{
+    color: white;
+    background: #2B2321;
+    border-color: #2B2321;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 8px 0 var(--shadow);
+}
+  .hero-art{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* foto de abertura, com entrada suave + balanço contínuo
+     — fica pausada até a logo terminar de "pousar" nela */
+  .hero-photo{
+    animation-play-state: paused;
+  }
+  .hero-photo .tape{ animation: heroPhotoIn 1s ease both; animation-delay: .35s; opacity:0; animation-play-state: paused; }
+  .hero-photo .tape-left{ animation-delay: .35s; }
+  .hero-photo .tape-right{ animation-delay: .5s; }
+
+  body.intro-finished .hero-photo,
+  body.intro-finished .hero-photo .tape{
+    animation-play-state: running;
+  }
+
+  @keyframes heroPhotoIn{
+    0%{ opacity:0; transform: translateY(36px) rotate(-7deg) scale(.92); }
+    100%{ opacity:1; transform: translateY(0) rotate(-2deg) scale(1); }
+  }
+  @keyframes heroFloat{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-9px) rotate(-1deg); }
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{
+    text-align:center;
+    max-width: 620px;
+    margin: 0 auto 52px;
+  }
+  .section-head h2{
+    font-size: clamp(38px, 5vw, 52px);
+    margin: 6px 0 10px;
+  }
+  .section-head p{
+    color: var(--ink-soft);
+    font-size: 16.5px;
+  }
+
+  /* ---------- MENU (sabores na horizontal, com foto no topo) ---------- */
+  .menu{
+    background: var(--blush);
+    padding: 96px 0 100px;
+    position:relative;
+  }
+  .menu::before{
+    content:"";
+    position:absolute;
+    top:-1px; left:0; right:0;
+    height: 60px;
+    background: var(--white);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+  }
+
+  /* ---------- Grupos do cardápio (Bolos / Brigadeiros) ---------- */
+  .menu-group{
+    margin-bottom: 66px;
+  }
+  .menu-group:last-child{
+    margin-bottom: 0;
+  }
+  .menu-subhead{
+    text-align:center;
+    font-size: clamp(30px, 4vw, 40px);
+    color: var(--ink);
+    margin: 0 0 30px;
+    transform: rotate(-1deg);
+  }
+
+  .menu-list{
+    display:flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .menu-card{
+    display:flex;
+    flex-direction: column;
+    width: 280px;
+    background: var(--white);
+    border-radius: 18px 6px 18px 6px;
+    box-shadow: 6px 8px 0 var(--shadow-soft);
+    border: 1.5px solid rgba(43,35,33,0.08);
+    overflow: hidden;
+    cursor: default;
+    transition: transform .3s cubic-bezier(.22,.9,.34,1), box-shadow .3s ease;
+  }
+  .menu-card:nth-child(1){ transform: rotate(-0.6deg); }
+  .menu-card:nth-child(2){ transform: rotate(0.5deg); }
+  .menu-card:nth-child(3){ transform: rotate(-0.4deg); }
+  .menu-card:hover{
+    transform: translateY(-14px) rotate(0deg);
+    box-shadow: 10px 20px 0 var(--shadow-soft);
+  }
+
+  /* aba/foto personalizável de cada sabor */
+  .menu-photo{
+    position:relative;
+    width:100%;
+    height: 190px;
+    background: var(--blush-soft);
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .menu-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition: transform .5s ease;
+  }
+  .menu-card:hover .menu-photo img{ transform: scale(1.07); }
+  .menu-photo-tape{
+    position:absolute;
+    top:8px; left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    width:74px; height:22px;
+    background: linear-gradient(100deg, var(--tape), rgba(223,162,76,0.22));
+    box-shadow:0 1px 2px rgba(43,35,33,0.12);
+    opacity:.85;
+    z-index:2;
+  }
+
+  .menu-card-body{
+    display:flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 22px 22px;
+    flex: 1;
+  }
+  .menu-icon{
+    width: 48px; height:48px;
+    background: var(--blush);
+    border-radius: 999px 999px 0 999px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .menu-icon svg{ width: 26px; height:26px; }
+  .menu-info h3{
+    font-family:'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 17px;
+    margin: 0 0 6px;
+    line-height:1.3;
+  }
+  .menu-info p{
+    margin:0;
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .menu-card-foot{
+    display:flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .menu-card-foot-top{
+    display:flex;
+    align-items:center;
+    justify-content: flex-end;
+  }
+  .price-stamp{
+    font-family:'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--ink);
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    width: 62px; height: 62px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    text-align:center;
+    line-height:1.1;
+  }
+
+  /* botão "Pedir pelo WhatsApp" de cada sabor — mesmo estilo dos outros botões, só que compacto */
+  .menu-order-btn{
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+    padding: 12px 16px;
+    gap: 8px;
+    box-shadow: 4px 5px 0 var(--shadow);
+  }
+  .menu-order-btn:hover{
+    box-shadow: 6px 7px 0 var(--shadow);
+  }
+  .menu-order-btn svg{ flex-shrink:0; }
+
+  .menu-note{
+    text-align:center;
+    max-width: 520px;
+    margin: 48px auto 0;
+    font-family:'Homemade Apple', cursive;
+    font-size: 22px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding: 100px 0;
+  }
+  .about-inner{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .about-art{ position:relative; }
+  .about-art .blob-bg{
+    position:absolute;
+    top: -30px; left: -30px;
+    width: 115%;
+    z-index:0;
+  }
+  .about-art .illust{
+    position:relative;
+    z-index:1;
+    width:100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 22px 40px rgba(43,35,33,0.18);
+    border: 1px solid rgba(43,35,33,0.06);
+  }
+  .about-text h2{ font-size: clamp(34px,4.6vw,46px); margin: 4px 0 18px; }
+  .about-text p{ color: var(--ink-soft); margin: 0 0 16px; font-size: 16.5px; }
+  .about-quote{
+    margin-top: 22px;
+    padding-left: 18px;
+    border-left: 3px solid var(--rose);
+    font-style: italic;
+    color: var(--ink);
+  }
+  .signature-line{
+    margin-top: 18px;
+    font-family:'Homemade Apple', cursive;
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  /* ---------- ORDER / CONTACT ---------- */
+  .order{
+    background: var(--ink);
+    color: var(--white);
+    padding: 100px 0 110px;
+    position:relative;
+    overflow:hidden;
+  }
+  .order .section-head p{ color: rgba(255,253,251,0.72); }
+  .order .section-head h2{ color: var(--white); }
+  .order-panel{
+    background: var(--blush);
+    color: var(--ink);
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 26px 26px 26px 4px;
+    padding: 46px 46px 40px;
+    position:relative;
+    z-index:2;
+  }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    margin: 8px 0 36px;
+  }
+  .step{ text-align:left; }
+  .step-num{
+    font-size: 34px;
+    font-weight:600;
+    color: var(--rose);
+    display:block;
+    margin-bottom: 6px;
+    font-family:'Caveat', cursive;
+  }
+  .step p{ margin:0; font-size: 15px; color: var(--ink-soft); }
+  .order-cta{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-top: 1.5px dashed rgba(43,35,33,0.22);
+    padding-top: 30px;
+  }
+  .contact-details{ font-size: 15px; color: var(--ink-soft); line-height: 1.8; }
+  .contact-details strong{ color: var(--ink); }
+  .order-decor{
+    position:absolute;
+    bottom: -80px;
+    left: -60px;
+    width: 340px;
+    opacity: .18;
+    z-index:1;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--white);
+    text-align:center;
+    padding: 40px 0 110px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  footer .foot-logo{ font-family:'Caveat', cursive; font-size:24px; color:var(--ink); margin-bottom:8px; }
+
+  /* sticky mobile whatsapp bar */
+  .mobile-cta{
+    display:none;
+    position: fixed;
+    left:0; right:0; bottom:0;
+    z-index: 200;
+    background: var(--ink);
+    padding: 12px 18px;
+    box-shadow: 0 -6px 18px rgba(0,0,0,.15);
+  }
+  .mobile-cta a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color: var(--white);
+    font-family:'Fredoka', sans-serif;
+    font-weight:500;
+    font-size: 15px;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .hero{ padding: 46px 0 60px; text-align:left; }
+    .hero-blob{ width: 420px; height:420px; top:-40px; right:-160px; }
+    .hero-art{ order:-1; max-width: 340px; margin: 0 auto 20px; }
+    .about-inner{ grid-template-columns: 1fr; }
+    .about-art{ max-width: 320px; margin: 0 auto; }
+    .steps{ grid-template-columns: 1fr; }
+    .order-cta{ flex-direction: column; align-items: flex-start; }
+    .menu-list{ flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 10px; scroll-snap-type: x proximity; }
+    .menu-card{ flex-shrink:0; scroll-snap-align: center; }
+    .nav-links{
+      position:absolute;
+      top: 100%; left:0; right:0;
+      background: var(--blush-soft);
+      flex-direction:column;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition: max-height .35s ease;
+      border-bottom: 1px solid rgba(43,35,33,0.08);
+    }
+    .nav-links.open{ max-height: 300px; }
+    .nav-links a{
+      padding:12px 28px;
+      border-bottom:none;
+      width:calc(100% - 36px);
+      margin:6px 18px;
+    }
+    .nav-toggle{ display:flex; }
+    .mobile-cta{ display:block; }
+    footer{ padding-bottom: 90px; }
+  }
+
+  @media (max-width: 520px){
+    .order-panel{ padding: 32px 22px; }
+    .menu-card{ width: 240px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+    .btn, .nav-links{ transition:none; }
+    .hero-photo, .hero-photo .tape{ animation:none; opacity:1; }
+    .menu-card{ transition:none; }
+    .intro-logo{ transition:none !important; }
+  }
+</style>
+</head>
+<body class="intro-active">
+
+<!-- ============ INTRO / SPLASH DA LOGO ============ -->
+<!-- Troque o src abaixo pela sua logo em PNG. Ela abre grande no centro
+     e "viaja" sozinha até a posição exata da foto principal (taped-photo). -->
+<div class="intro-overlay" id="introOverlay">
+  <img class="intro-logo" id="introLogo" src="./assets/logo_icon_2.png" alt="Doce Afeto">
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#topo" class="logo">Doce Afeto</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#topo">Início</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#historia">Minha História</a></li>
+      <li><a href="#pedido">Fazer Pedido</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <svg class="hero-blob" viewBox="0 0 600 600" xmlns="">
+    <path fill="#F3D2DA" d="M420,60 C500,110 560,190 555,280 C550,375 480,430 400,470 C315,515 210,530 140,470 C68,410 40,300 70,210 C100,120 180,55 265,45 C320,38 375,32 420,60 Z"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">feito com as mãos, sem pressa</span>
+      <h1> Cada fatia é feita com <span>carinho</span>.</h1>
+      <svg class="underline-squiggle" viewBox="0 0 150 20" fill="none"><path d="M2 14C20 4 35 18 50 10C65 2 80 16 95 8C110 1 125 15 148 6" stroke="#C98A93" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <p class="lead">Do meu forno para a sua mesa: massas fofinhas, recheios generosos e o gostinho de bolo caseiro que eu aprendi a fazer em família.</p>
+      <a href="#cardapio" class="btn btn-dark">Ver Cardápio</a>
+    </div>
+    <div class="hero-art">
+      <!-- FOTO DE ABERTURA: troque o src abaixo pela sua foto (bolo, forno, o que quiser).
+           A animação de entrada e o balanço suave já estão prontos em .hero-photo -->
+      <div class="taped-photo hero-photo" id="tapedPhoto">
+        <span class="tape tape-left"></span>
+        <span class="tape tape-right"></span>
+        <img src="./assets/logo_icon_2.png" alt="Foto da Doce Afeto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="justify-content:center;">fresquinho, todo santo dia</span>
+      <h2>Nosso Cardápio</h2>
+      <p>Dois jeitinhos de matar a vontade de doce, um só ingrediente principal em todos eles: carinho de verdade.</p>
+    </div>
+
+    <!-- ============ GRUPO: BOLOS ============ -->
+    <div class="menu-group">
+      <h3 class="menu-subhead reveal">Bolos</h3>
+      <div class="menu-list">
+        <!-- SABOR 1 — troque o src da foto abaixo pela sua foto deste sabor -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_5.jpeg" alt="Pão de ló com ninho e morango">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 14C28 14 33 20 30 28C27 35 23 37 20 37C17 37 13 35 10 28C7 20 12 14 20 14Z" fill="#F3D2DA" stroke="#2B2321" stroke-width="2"/><path d="M14 12L20 16L26 12" stroke="#2B2321" stroke-width="2" stroke-linecap="round"/><path d="M20 16V9" stroke="#2B2321" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="22" r="1.4" fill="#2B2321"/><circle cx="22" cy="20" r="1.4" fill="#2B2321"/><circle cx="18" cy="28" r="1.4" fill="#2B2321"/><circle cx="24" cy="27" r="1.4" fill="#2B2321"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Pão de ló com recheio de ninho e morango</h3>
+              <p>Leve, fofinho, com creme de leite ninho e morangos fresquinhos e saborosos.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 7,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28P%C3%A3o%20de%20l%C3%B3%20com%20ninho%20e%20morango%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SABOR 2 — troque o src da foto abaixo pela sua foto deste sabor -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_3.jpeg" alt="Bolo de chocolate com morango">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="5" y="9" width="30" height="22" rx="3" fill="#EBC0CB" stroke="#2B2321" stroke-width="2"/>
+                <rect x="9" y="13" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="17" y="13" width="6" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="24" y="13" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="9" y="20" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="17" y="20" width="6" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="24" y="20" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+              </svg>
+            </div>
+            <div class="menu-info">
+              <h3>Chocolate com recheio de chocolate e morango</h3>
+              <p>Chocolate intenso encontra morango — combinação clássica que nunca falha.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 7,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Chocolate%20com%20recheio%20de%20chocolate%20e%20morango%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SABOR 3 — troque o src da foto abaixo pela sua foto deste sabor -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_1.png" alt="Bolo de cenoura com brigadeiro">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 13C25.5 13 29 16.5 28 22C27 27.5 23.5 32.5 20 36.5C16.5 32.5 13 27.5 12 22C11 16.5 14.5 13 20 13Z" fill="#F3D2DA" stroke="#2B2321" stroke-width="2"/><path d="M15 20H25M14.3 24.3H25.7M15.5 28.3H24.5M17 32H23" stroke="#2B2321" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/><path d="M20 13C19 10 20 7.5 17.5 5M20 13C20.5 9.5 20 6.5 20 3.5M20 13C21 10 20 7.5 22.5 5" stroke="#2B2321" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M14.5 8.5C16 9.5 17.5 10 20 10M25.5 8.5C24 9.5 22.5 10 20 10" stroke="#2B2321" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Cenoura com recheio de brigadeiro</h3>
+              <p>O queridinho de sempre: cenoura fofinha com brigadeiro cremoso por cima.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 7,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Cenoura%20com%20recheio%20de%20brigadeiro%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GRUPO: BRIGADEIROS ============ -->
+    <div class="menu-group">
+      <h3 class="menu-subhead reveal">Brigadeiros</h3>
+      <div class="menu-list">
+        <!-- BRIGADEIRO 1 — troque o src abaixo pela foto do brigadeiro de oreo -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_4.png" alt="Brigadeiro de Oreo">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11" fill="#2B2321" stroke="#2B2321" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#F3D2DA"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Brigadeiro de Oreo</h3>
+              <p>Brigadeiro cremoso e muito saboroso com pedaços de biscoito Oreo por dentro e por cima.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 3,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Oreo%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BRIGADEIRO 2 — troque o src abaixo pela foto do brigadeiro de ninho -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_2.png" alt="Brigadeiro de Ninho">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11" fill="#DFA24C" stroke="#2B2321" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#FFFDFB"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Brigadeiro de Ninho</h3>
+              <p>Doce de leite ninho, cremoso e bem docinho, do jeitinho que todo mundo ama.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 3,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Ninho%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BRIGADEIRO 3 — troque o src abaixo pela foto do brigadeiro de limão -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <div class="menu-photo-tape"></div>
+            <img src="./assets/img_7.png" alt="Brigadeiro de Limão">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11" fill="#C7DE8C" stroke="#2B2321" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#FFFDFB"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Brigadeiro de Limão</h3>
+              <p>Docinho refrescante com toque cítrico de limão, equilíbrio perfeito entre doce e azedinho.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 3,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Lim%C3%A3o%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-note reveal">"Feitos no dia, sempre fresquinhos. Encomende com carinho — a gente cuida do resto."</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="historia">
+  <div class="wrap about-inner">
+    <div class="about-art reveal">
+      <svg class="blob-bg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#F8E2E7" d="M300,40 C380,60 440,130 445,210 C450,300 400,380 320,420 C240,460 140,440 90,370 C42,305 45,210 90,140 C135,72 220,20 300,40 Z"/>
+      </svg>
+      <!-- ILUSTRAÇÃO/FOTO DA HISTÓRIA: troque o src abaixo pela sua imagem em PNG -->
+      <img class="illust" src="./assets/Ana Clara.jpeg" alt="Doce Afeto — nossa história">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">um pouco da minha história</span>
+      <h2>Da cozinha de casa para a sua mesa</h2>
+      <p>Sempre tive o sonho de empreender com doces, porque é algo que realmente gosto de fazer. 
+Por muito tempo, minha rotina não permitia, mas hoje consegui conciliar e finalmente colocar esse sonho em prática. 
+Comecei também com o desejo de ajudar em casa e, desde então, cada bolo é preparado por mim com muito carinho e cuidado, do preparo à embalagem.</p>
+      <div class="about-quote">Cada fatia carrega um pouco de mim. Obrigada por fazer parte dessa história.</div>
+      <div class="signature-line">— Dutra, Ana</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER / CONTACT ============ -->
+<section class="order" id="pedido">
+  <svg class="order-decor" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 200C60 140 120 100 180 110C240 120 270 170 250 220" stroke="#F3D2DA" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="200" r="10" fill="#F3D2DA"/>
+    <circle cx="250" cy="220" r="10" fill="#F3D2DA"/>
+  </svg>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="justify-content:center;">é rapidinho, bora?</span>
+      <h2>Fazer Pedido</h2>
+      <p>Sem carrinho, sem cadastro. É só chamar a gente no WhatsApp.</p>
+    </div>
+
+    <div class="order-panel reveal">
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <p>Escolha seu sabor no cardápio acima.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <p>Chame a gente no WhatsApp com o seu pedido.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <p>Combine a retirada ou entrega — e pronto!</p>
+        </div>
+      </div>
+
+      <div class="order-cta">
+        <div class="contact-details">
+          <div><strong>Instagram:</strong> @doce_afeto.ofc</div>
+          <div><strong>Retirada:</strong> Conselheiro Lafaiete, MG</div>
+          <div><strong>Pedidos:</strong> segunda à sexta, 9h–18h</div>
+        </div>
+        <a class="btn btn-whatsapp"
+          href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20um%20bolo%20da%20Doce%20Afeto"
+          target="_blank"
+          rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+            <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+          </svg>
+          Chame no WhatsApp
+        </a>
+        <a class="btn btn-instagram"
+   href="https://www.instagram.com/doce_afeto.ofc/?__pwa=1#"
+   target="_blank"
+   rel="noopener">
+
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <rect x="3" y="3" width="18" height="18" rx="5"
+          stroke="white" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4"
+            stroke="white" stroke-width="2"/>
+    <circle cx="17.5" cy="6.5" r="1"
+            fill="white"/>
+  </svg>
+
+  Acompanhe no Instagram
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sticky mobile order bar -->
+<div class="mobile-cta">
+  <a href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20um%20bolo%20da%20Doce%20Afeto" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.4C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" fill="#F3D2DA"/></svg>
+    Encomendar pelo WhatsApp
+  </a>
+</div>
+
+<footer>
+  <div class="foot-logo">Doce Afeto</div>
+
+  <div>&copy; <span id="year"></span> Doce Afeto. Feito com carinho.</div>
+
+  Developer <div style="color: red;">@Lznightblxde</a> </div> 
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // scroll reveal with staggered delay for siblings
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 70);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- INTRO: a logo viaja do centro até a foto principal (taped-photo), dura 2s ----------
+  (function runIntro(){
+    const overlay = document.getElementById('introOverlay');
+    const introLogo = document.getElementById('introLogo');
+    const tapedPhoto = document.getElementById('tapedPhoto');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function finishIntro(){
+      document.body.classList.remove('intro-active');
+      document.body.classList.add('intro-finished');
+      overlay.classList.add('is-hidden');
+      setTimeout(() => overlay.remove(), 550);
+    }
+
+    if (prefersReduced) {
+      finishIntro();
+      return;
+    }
+
+    // espera as fontes/imagens carregarem para pegar as posições certas
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        const fromRect = introLogo.getBoundingClientRect();
+
+        // mede a posição real da foto, sem a distorção da animação (que está pausada)
+        const previousAnimation = tapedPhoto.style.animation;
+        tapedPhoto.style.animation = 'none';
+        const toRect = tapedPhoto.getBoundingClientRect();
+        tapedPhoto.style.animation = previousAnimation;
+
+        const targetWidth = toRect.width || 240;
+        const targetHeight = toRect.height || 240;
+
+        const scale = targetWidth / fromRect.width;
+        const deltaX = (toRect.left + targetWidth / 2) - (fromRect.left + fromRect.width / 2);
+        const deltaY = (toRect.top + targetHeight / 2) - (fromRect.top + fromRect.height / 2);
+
+        introLogo.style.transition = 'transform 1.5s cubic-bezier(.65,0,.35,1)';
+
+        // a logo fica parada, grande, no centro por um instante antes de viajar
+        setTimeout(() => {
+          requestAnimationFrame(() => {
+            introLogo.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scale})`;
+          });
+        }, 300);
+
+        // splash inteiro dura 2 segundos
+        setTimeout(finishIntro, 2000);
+      });
+    });
+
+    // segurança: se por algum motivo o "load" nunca disparar, encerra a intro sozinha
+    setTimeout(() => {
+      if (document.body.classList.contains('intro-active')) finishIntro();
+    }, 4000);
+  })();
+</script>
+
+</body>
+</html>
