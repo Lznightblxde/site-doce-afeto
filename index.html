@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doce Afeto — Bolos Artesanais</title>
+<title>Doce Afeto — Bolos, Brigadeiros e Brownies Artesanais</title>
 <link rel="icon" type="image/png" href="./assets/logo_icon_2.png">
-<meta name="description" content="Bolos artesanais feitos com carinho. Cardápio, história e encomendas da Doce Afeto.">
+<meta name="description" content="Bolos, brigadeiros e brownies artesanais feitos com carinho. Cardápio, história e encomendas da Doce Afeto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Homemade+Apple&family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@
     clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
   }
 
-  /* ---------- Grupos do cardápio (Bolos / Brigadeiros) ---------- */
+  /* ---------- Grupos do cardápio (Brownies / Brigadeiros) ---------- */
   .menu-group{
     margin-bottom: 66px;
   }
@@ -394,7 +394,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 30px;
     max-width: 980px;
     margin: 0 auto;
@@ -436,16 +436,6 @@
     transition: transform .5s ease;
   }
   .menu-card:hover .menu-photo img{ transform: scale(1.07); }
-  .menu-photo-tape{
-    position:absolute;
-    top:8px; left:50%;
-    transform:translateX(-50%) rotate(-3deg);
-    width:74px; height:22px;
-    background: linear-gradient(100deg, var(--tape), rgba(223,162,76,0.22));
-    box-shadow:0 1px 2px rgba(43,35,33,0.12);
-    opacity:.85;
-    z-index:2;
-  }
 
   .menu-card-body{
     display:flex;
@@ -746,11 +736,11 @@
       <span class="eyebrow">feito com as mãos, sem pressa</span>
       <h1> Cada fatia é feita com <span>carinho</span>.</h1>
       <svg class="underline-squiggle" viewBox="0 0 150 20" fill="none"><path d="M2 14C20 4 35 18 50 10C65 2 80 16 95 8C110 1 125 15 148 6" stroke="#C98A93" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <p class="lead">Do meu forno para a sua mesa: massas fofinhas, recheios generosos e o gostinho de bolo caseiro que eu aprendi a fazer em família.</p>
+      <p class="lead">Do meu forno para a sua mesa: massas fofinhas, recheios generosos e o gostinho de bolos, brigadeiros e brownies caseiros que eu aprendi a fazer em família.</p>
       <a href="#cardapio" class="btn btn-dark">Ver Cardápio</a>
     </div>
     <div class="hero-art">
-      <!-- FOTO DE ABERTURA: troque o src abaixo pela sua foto (bolo, forno, o que quiser).
+      <!-- FOTO DE ABERTURA: troque o src abaixo pela sua foto (bolo, brigadeiro, brownie, forno, o que quiser).
            A animação de entrada e o balanço suave já estão prontos em .hero-photo -->
       <div class="taped-photo hero-photo" id="tapedPhoto">
         <span class="tape tape-left"></span>
@@ -770,69 +760,33 @@
       <p>Dois jeitinhos de matar a vontade de doce, um só ingrediente principal em todos eles: carinho de verdade.</p>
     </div>
 
-    <!-- ============ GRUPO: BOLOS ============ -->
+    <!-- ============ GRUPO: BROWNIES ============ -->
     <div class="menu-group">
-      <h3 class="menu-subhead reveal">Bolos</h3>
+      <h3 class="menu-subhead reveal">Brownies</h3>
       <div class="menu-list">
-        <!-- SABOR 1 — troque o src da foto abaixo pela sua foto deste sabor -->
+        <!-- BROWNIE 1 -->
         <div class="menu-card reveal">
           <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
-            <img src="./assets/img_5.jpeg" alt="Pão de ló com ninho e morango">
-          </div>
-          <div class="menu-card-body">
-            <div class="menu-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M20 14C28 14 33 20 30 28C27 35 23 37 20 37C17 37 13 35 10 28C7 20 12 14 20 14Z" fill="#F3D2DA" stroke="#2B2321" stroke-width="2"/><path d="M14 12L20 16L26 12" stroke="#2B2321" stroke-width="2" stroke-linecap="round"/><path d="M20 16V9" stroke="#2B2321" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="22" r="1.4" fill="#2B2321"/><circle cx="22" cy="20" r="1.4" fill="#2B2321"/><circle cx="18" cy="28" r="1.4" fill="#2B2321"/><circle cx="24" cy="27" r="1.4" fill="#2B2321"/></svg>
-            </div>
-            <div class="menu-info">
-              <h3>Pão de ló com recheio de ninho e morango</h3>
-              <p>Leve, fofinho, com creme de leite ninho e morangos fresquinhos e saborosos.</p>
-            </div>
-            <div class="menu-card-foot">
-              <div class="menu-card-foot-top">
-                <div class="price-stamp">R$ 7,00</div>
-              </div>
-              <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28P%C3%A3o%20de%20l%C3%B3%20com%20ninho%20e%20morango%29"
-                target="_blank" rel="noopener">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
-                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
-                </svg>
-                Pedir pelo WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- SABOR 2 — troque o src da foto abaixo pela sua foto deste sabor -->
-        <div class="menu-card reveal">
-          <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
-            <img src="./assets/img_3.jpeg" alt="Bolo de chocolate com morango">
+            <img src="./assets/Brownie brigadeiro.jpeg" alt="Brownie com recheio de brigadeiro">
           </div>
           <div class="menu-card-body">
             <div class="menu-icon">
               <svg viewBox="0 0 40 40" fill="none">
-                <rect x="5" y="9" width="30" height="22" rx="3" fill="#EBC0CB" stroke="#2B2321" stroke-width="2"/>
-                <rect x="9" y="13" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
-                <rect x="17" y="13" width="6" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
-                <rect x="24" y="13" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
-                <rect x="9" y="20" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
-                <rect x="17" y="20" width="6" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
-                <rect x="24" y="20" width="7" height="6" rx="1" fill="none" stroke="#2B2321" stroke-width="1.3"/>
+                <rect x="7" y="9" width="26" height="22" rx="4" fill="#8A5A3B" stroke="#2B2321" stroke-width="2"/>
+                <path d="M11 16c3 3 6-2 9 1s6-2 9 1" stroke="#4A2C17" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M11 23c3 3 6-2 9 1s6-2 9 1" stroke="#4A2C17" stroke-width="2" stroke-linecap="round" fill="none"/>
               </svg>
             </div>
             <div class="menu-info">
-              <h3>Chocolate com recheio de chocolate e morango</h3>
-              <p>Chocolate intenso encontra morango — combinação clássica que nunca falha.</p>
+              <h3>Brownie com recheio de brigadeiro</h3>
+              <p>Brownie cremoso com recheio de brigadeiro por dentro e por cima.</p>
             </div>
             <div class="menu-card-foot">
               <div class="menu-card-foot-top">
-                <div class="price-stamp">R$ 7,00</div>
+                <div class="price-stamp">R$ 10,00</div>
               </div>
               <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Chocolate%20com%20recheio%20de%20chocolate%20e%20morango%29"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20brownie%20%28Brownie%20com%20recheio%20de%20brigadeiro%29"
                 target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
@@ -844,26 +798,59 @@
           </div>
         </div>
 
-        <!-- SABOR 3 — troque o src da foto abaixo pela sua foto deste sabor -->
+        <!-- BROWNIE 2 -->
         <div class="menu-card reveal">
           <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
-            <img src="./assets/img_1.png" alt="Bolo de cenoura com brigadeiro">
+            <img src="./assets/Brownie leite ninho.jpeg" alt="Brownie com recheio de leite ninho">
           </div>
           <div class="menu-card-body">
             <div class="menu-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M20 13C25.5 13 29 16.5 28 22C27 27.5 23.5 32.5 20 36.5C16.5 32.5 13 27.5 12 22C11 16.5 14.5 13 20 13Z" fill="#F3D2DA" stroke="#2B2321" stroke-width="2"/><path d="M15 20H25M14.3 24.3H25.7M15.5 28.3H24.5M17 32H23" stroke="#2B2321" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/><path d="M20 13C19 10 20 7.5 17.5 5M20 13C20.5 9.5 20 6.5 20 3.5M20 13C21 10 20 7.5 22.5 5" stroke="#2B2321" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M14.5 8.5C16 9.5 17.5 10 20 10M25.5 8.5C24 9.5 22.5 10 20 10" stroke="#2B2321" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="7" y="9" width="26" height="22" rx="4" fill="#8A5A3B" stroke="#2B2321" stroke-width="2"/>
+                <path d="M11 16c3 3 6-2 9 1s6-2 9 1" stroke="#FFFDFB" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M11 23c3 3 6-2 9 1s6-2 9 1" stroke="#FFFDFB" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
             </div>
             <div class="menu-info">
-              <h3>Cenoura com recheio de brigadeiro</h3>
-              <p>O queridinho de sempre: cenoura fofinha com brigadeiro cremoso por cima.</p>
+              <h3>Brownie com recheio de leite ninho</h3>
+              <p>Brownie cremoso coberto com creme de leite ninho e um toque de chocolate.</p>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-card-foot-top">
+                <div class="price-stamp">R$ 10,00</div>
+              </div>
+              <a class="btn btn-whatsapp menu-order-btn"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20brownie%20%28Brownie%20com%20recheio%20de%20leite%20ninho%29"
+                target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
+                  <path d="M16.5 13.9c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.15-.48-.27Z" fill="#25D366"/>
+                </svg>
+                Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BROWNIE 3 -->
+        <div class="menu-card reveal">
+          <div class="menu-photo">
+            <img src="./assets/Brownie tradicional.jpeg" alt="Brownie tradicional">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="7" y="9" width="26" height="22" rx="4" fill="#8A5A3B" stroke="#2B2321" stroke-width="2"/><path d="M12 15l4 3M23 14l4 4M16 26l4-3M25 25l3 2" stroke="#4A2C17" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><circle cx="14" cy="21" r="1.3" fill="#4A2C17"/><circle cx="26" cy="20" r="1.3" fill="#4A2C17"/><circle cx="20" cy="27" r="1.3" fill="#4A2C17"/></svg>
+            </div>
+            <div class="menu-info">
+              <h3>Brownie tradicional</h3>
+              <p>Denso, úmido e chocolate puro, com a casquinha crocante de cima.</p>
             </div>
             <div class="menu-card-foot">
               <div class="menu-card-foot-top">
                 <div class="price-stamp">R$ 7,00</div>
               </div>
               <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Cenoura%20com%20recheio%20de%20brigadeiro%29"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20brownie%20%28Brownie%20tradicional%29"
                 target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
@@ -884,7 +871,6 @@
         <!-- BRIGADEIRO 1 — troque o src abaixo pela foto do brigadeiro de oreo -->
         <div class="menu-card reveal">
           <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
             <img src="./assets/img_4.png" alt="Brigadeiro de Oreo">
           </div>
           <div class="menu-card-body">
@@ -900,7 +886,7 @@
                 <div class="price-stamp">R$ 3,00</div>
               </div>
               <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Oreo%29"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20em%20bolos%2C%20brigadeiros%20e%20brownies%20%28Brigadeiro%20de%20Oreo%29"
                 target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
@@ -915,7 +901,6 @@
         <!-- BRIGADEIRO 2 — troque o src abaixo pela foto do brigadeiro de ninho -->
         <div class="menu-card reveal">
           <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
             <img src="./assets/img_2.png" alt="Brigadeiro de Ninho">
           </div>
           <div class="menu-card-body">
@@ -931,7 +916,7 @@
                 <div class="price-stamp">R$ 3,00</div>
               </div>
               <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Ninho%29"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20em%20bolos%2C%20brigadeiros%20e%20brownies%20%28Brigadeiro%20de%20Ninho%29"
                 target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
@@ -946,7 +931,6 @@
         <!-- BRIGADEIRO 3 — troque o src abaixo pela foto do brigadeiro de limão -->
         <div class="menu-card reveal">
           <div class="menu-photo">
-            <div class="menu-photo-tape"></div>
             <img src="./assets/img_7.png" alt="Brigadeiro de Limão">
           </div>
           <div class="menu-card-body">
@@ -962,7 +946,7 @@
                 <div class="price-stamp">R$ 3,00</div>
               </div>
               <a class="btn btn-whatsapp menu-order-btn"
-                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20pelo%20bolo%20%28Brigadeiro%20de%20Lim%C3%A3o%29"
+                href="https://wa.me/553184713805?text=eu%20estou%20interessado%20em%20bolos%2C%20brigadeiros%20e%20brownies%20%28Brigadeiro%20de%20Lim%C3%A3o%29"
                 target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.89L2 22l5.11-1.27A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z" fill="white"/>
@@ -995,7 +979,7 @@
       <h2>Da cozinha de casa para a sua mesa</h2>
       <p>Sempre tive o sonho de empreender com doces, porque é algo que realmente gosto de fazer. 
 Por muito tempo, minha rotina não permitia, mas hoje consegui conciliar e finalmente colocar esse sonho em prática. 
-Comecei também com o desejo de ajudar em casa e, desde então, cada bolo é preparado por mim com muito carinho e cuidado, do preparo à embalagem.</p>
+Comecei também com o desejo de ajudar em casa e, desde então, cada bolo, brigadeiro e brownie é preparado por mim com muito carinho e cuidado, do preparo à embalagem.</p>
       <div class="about-quote">Cada fatia carrega um pouco de mim. Obrigada por fazer parte dessa história.</div>
       <div class="signature-line">— Dutra, Ana</div>
     </div>
@@ -1039,7 +1023,7 @@ Comecei também com o desejo de ajudar em casa e, desde então, cada bolo é pre
           <div><strong>Pedidos:</strong> segunda à sexta, 9h–18h</div>
         </div>
         <a class="btn btn-whatsapp"
-          href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20um%20bolo%20da%20Doce%20Afeto"
+          href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20bolos%2C%20brigadeiros%20e%20brownies%20da%20Doce%20Afeto"
           target="_blank"
           rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -1071,7 +1055,7 @@ Comecei também com o desejo de ajudar em casa e, desde então, cada bolo é pre
 
 <!-- sticky mobile order bar -->
 <div class="mobile-cta">
-  <a href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20um%20bolo%20da%20Doce%20Afeto" target="_blank" rel="noopener">
+  <a href="https://wa.me/553184713805?text=Oi!%20Quero%20encomendar%20bolos%2C%20brigadeiros%20e%20brownies%20da%20Doce%20Afeto" target="_blank" rel="noopener">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.4C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" fill="#F3D2DA"/></svg>
     Encomendar pelo WhatsApp
   </a>
