@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Drone Delivery Dash</title>
+<link rel="stylesheet" href="delivery.css" />
+</head>
+
+<body>
+
+  <div id="game-root">
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ================= TOP BAR (in-game HUD) ================= -->
+    <div id="hud" class="hidden">
+      <div class="hud-pill">
+        <span class="hud-label">ENTREGA</span>
+
+        <div class="hud-track">
+          <div id="hud-progress" class="hud-track-fill"></div>
+          <div id="hud-house-icon" class="hud-house-icon">🏠</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="top-controls">
+      <button id="sound-btn" class="icon-btn" title="Som" aria-label="Alternar som">
+        <span id="sound-icon">🔊</span>
+      </button>
+
+      <button id="fullscreen-btn" class="icon-btn" title="Tela cheia" aria-label="Tela cheia">
+        ⛶
+      </button>
+    </div>
+
+    <!-- ================= SECRET CODE TAB ================= -->
+    <div id="code-tab">CODE</div>
+
+    <div id="code-panel" class="hidden">
+      <input
+        id="code-input"
+        maxlength="3"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="•••"
+      />
+
+      <button id="code-submit">OK</button>
+    </div>
+
+    <div id="invincible-banner" class="hidden">
+      INVENCÍVEL ATIVADO
+    </div>
+
+    <!-- ================= START SCREEN ================= -->
+    <section id="screen-start" class="screen">
+
+      <div class="screen-inner start-inner">
+
+        <div class="brand-eyebrow">
+          PADARIA TECNOLÓGICA · DELIVERY AÉREO
+        </div>
+
+        <h1 class="brand-title">
+          DRONE<br/>
+          DELIVERY<span class="dash">DASH</span>
+        </h1>
+
+        <p class="brand-sub">
+          Entregue o pedido até o destino.
+        </p>
+
+        <div class="preview-wrap">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+
+        <button id="start-btn" class="cta-btn">
+          <span class="cta-main">
+            COMEÇAR ENTREGA
+          </span>
+
+          <span class="cta-sub">
+            toque ou clique para subir
+          </span>
+        </button>
+
+        <div class="hint-row">
+
+          <div class="hint-chip">
+            <span class="hint-key">TOQUE</span>
+            segure para subir
+          </div>
+
+          <div class="hint-chip">
+            <span class="hint-key">ESPAÇO</span>
+            ou clique do mouse
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= GAME OVER SCREEN ================= -->
+    <section id="screen-lose" class="screen hidden">
+
+      <div class="screen-inner">
+
+        <div class="status-badge status-badge--lose">
+          ENTREGA FALHOU
+        </div>
+
+        <h2 class="result-title">
+          PEDIDO PERDIDO!
+        </h2>
+
+        <p class="result-sub">
+          O pedido não chegou ao destino.
+        </p>
+
+        <div class="distance-readout">
+
+          <span id="lose-distance-label">
+            Trecho percorrido
+          </span>
+
+          <div class="distance-bar">
+            <div
+              id="lose-distance-fill"
+              class="distance-fill"
+            ></div>
+          </div>
+
+        </div>
+
+        <button
+          id="retry-btn"
+          class="cta-btn cta-btn--secondary"
+        >
+          <span class="cta-main">
+            TENTAR NOVAMENTE
+          </span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ================= WIN SCREEN ================= -->
+    <section id="screen-win" class="screen hidden">
+
+      <!-- ALTERADO PARA 1024x1024 -->
+      <canvas
+        id="confetti-canvas"
+        width="1024"
+        height="1024"
+      ></canvas>
+
+      <div class="screen-inner">
+
+        <h2 class="result-title result-title--win win-only-msg">
+          Você ganhou um bolo grátis!!!
+        </h2>
+
+        <button id="play-again-btn" class="cta-btn">
+          <span class="cta-main">
+            JOGAR NOVAMENTE
+          </span>
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+<script src="delivery.js"></script>
+
+</body>
+</html>
